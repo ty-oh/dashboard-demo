@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, IconButton, Typography, Box } from '@mui/material';
 import MenuIcon from '@mui/icons-material/Menu';
 import CloseIcon from '@mui/icons-material/Close';
+import ChartRenderer from './ChartRenderer';
 
 function GridItem({ id, onRemoveChart, chartName }) {
   const [isHovered, setIsHovered] = useState(false);
@@ -56,14 +57,13 @@ function GridItem({ id, onRemoveChart, chartName }) {
       </Box>
       <CardContent sx={{ 
         flex: 1,
-        display: 'flex', 
-        flexDirection: 'column', 
-        justifyContent: 'center', 
-        alignItems: 'center' 
+        p: 1,
+        display: 'flex',
+        minHeight: 0, 
       }}>
-        <Typography color="text.secondary">
-          {chartName || '여기에 차트가 들어갑니다.'}
-        </Typography>
+        <Box sx={{ position: 'relative', width: '100%', height: '100%' }}>
+          <ChartRenderer chartName={chartName} />
+        </Box>
       </CardContent>
     </Card>
   );
