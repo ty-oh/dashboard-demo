@@ -3,7 +3,7 @@ import { Card, CardContent, CardHeader, IconButton, Typography, Box } from '@mui
 import MenuIcon from '@mui/icons-material/Menu';
 import CloseIcon from '@mui/icons-material/Close';
 
-function GridItem({ id, onRemoveChart }) {
+function GridItem({ id, onRemoveChart, chartName }) {
   const [isHovered, setIsHovered] = useState(false);
 
   return (
@@ -62,7 +62,7 @@ function GridItem({ id, onRemoveChart }) {
         alignItems: 'center' 
       }}>
         <Typography color="text.secondary">
-          여기에 차트가 들어갑니다.
+          {chartName || '여기에 차트가 들어갑니다.'}
         </Typography>
       </CardContent>
     </Card>

@@ -21,11 +21,12 @@ function GridLayout({ layout, onLayoutChange, onRemoveChart }) {
         // dragHandleClassName="draggable-handle"
         draggableHandle=".draggable-handle"
       >
-        {layout.map((item) => (
-          <div key={item.i}>
+        {layout.map(({i, chartName}) => (
+          <div key={i}>
             <GridItem 
-              id={item.i} 
+              id={i} 
               onRemoveChart={onRemoveChart} 
+              chartName={chartName}
             />
           </div>
         ))}
