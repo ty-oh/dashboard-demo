@@ -4,7 +4,7 @@ import {
   CategoryScale,
   LinearScale,
   RadialLinearScale,
-  TimeScale,           // (타임 스케일 쓸 때 필요, 실제 사용 시 date adapter도 설치하세요)
+  TimeScale,          // ✅ 시간 축
   BarElement,
   LineElement,
   PointElement,
@@ -14,25 +14,19 @@ import {
   Filler,
 } from 'chart.js';
 
+// ✅ date-fns 어댑터 (moment/dayjs 중 택1 가능)
+import 'chartjs-adapter-date-fns';
+
 ChartJS.register(
-  // Scales
   CategoryScale,
   LinearScale,
   RadialLinearScale,
-  TimeScale,
-
-  // Elements
+  TimeScale,          // ✅ 등록
   BarElement,
   LineElement,
   PointElement,
   ArcElement,
-
-  // Plugins
   Tooltip,
   Legend,
   Filler
 );
-
-// (선택) 타임 스케일 사용 시:
-// npm i chartjs-adapter-date-fns
-// import 'chartjs-adapter-date-fns';

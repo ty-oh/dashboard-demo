@@ -18,16 +18,11 @@ function GridLayout({ layout, onLayoutChange, onRemoveChart }) {
         onLayoutChange={onLayoutChange}
         compactType="vertical"
         isResizable
-        // dragHandleClassName="draggable-handle"
         draggableHandle=".draggable-handle"
       >
-        {layout.map(({i, chartName}) => (
-          <div key={i}>
-            <GridItem 
-              id={i} 
-              onRemoveChart={onRemoveChart} 
-              chartName={chartName}
-            />
+        {layout.map((item) => (
+          <div key={item.i}>
+            <GridItem item={item} onRemoveChart={onRemoveChart} />
           </div>
         ))}
       </ResponsiveGridLayout>

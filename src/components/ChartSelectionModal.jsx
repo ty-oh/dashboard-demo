@@ -1,3 +1,4 @@
+// src/components/ChartSelectionModal.jsx
 import React, { useState } from 'react';
 import {
   Dialog,
@@ -18,58 +19,63 @@ import ShowChartIcon from '@mui/icons-material/ShowChart';
 import PieChartIcon from '@mui/icons-material/PieChart';
 import DonutLargeIcon from '@mui/icons-material/DonutLarge';
 import BubbleChartIcon from '@mui/icons-material/BubbleChart';
-import RadarIcon from '@mui/icons-material/TrackChanges'; // Radar 전용 아이콘 없음, 대체
+import RadarIcon from '@mui/icons-material/TrackChanges'; // Radar 대체
 import ScatterPlotIcon from '@mui/icons-material/ScatterPlot';
 import StackedBarChartIcon from '@mui/icons-material/StackedBarChart';
 import TimelineIcon from '@mui/icons-material/Timeline';
 import HubIcon from '@mui/icons-material/Hub'; // Mixed 대체
 import AcUnitIcon from '@mui/icons-material/AcUnit'; // Polar Area 대체
+import TableChartIcon from '@mui/icons-material/TableChart'; // Data Grid 추가
 
-// 차트 목록 + 아이콘 매핑
-const chartTypes = [
-  { id: 'bar',        label: 'Bar Chart',       icon: <BarChartIcon fontSize="large" /> },
-  { id: 'hbar',       label: 'Horizontal Bar',  icon: <BarChartIcon fontSize="large" style={{ transform: 'rotate(90deg)' }} /> },
-  { id: 'stackedBar', label: 'Stacked Bar',     icon: <StackedBarChartIcon fontSize="large" /> },
-  { id: 'line',       label: 'Line Chart',      icon: <ShowChartIcon fontSize="large" /> },
-  { id: 'area',       label: 'Area Chart',      icon: <TimelineIcon fontSize="large" /> },
-  { id: 'pie',        label: 'Pie Chart',       icon: <PieChartIcon fontSize="large" /> },
-  { id: 'doughnut',   label: 'Doughnut',        icon: <DonutLargeIcon fontSize="large" /> },
-  { id: 'polarArea',  label: 'Polar Area',      icon: <AcUnitIcon fontSize="large" /> },
-  { id: 'radar',      label: 'Radar',           icon: <RadarIcon fontSize="large" /> },
-  { id: 'scatter',    label: 'Scatter',         icon: <ScatterPlotIcon fontSize="large" /> },
-  { id: 'bubble',     label: 'Bubble',          icon: <BubbleChartIcon fontSize="large" /> },
-  { id: 'mixed',      label: 'Mixed (Bar + Line)', icon: <HubIcon fontSize="large" /> },
+// 아이템(차트 + 데이터) 목록
+const itemTypes = [
+  // Data
+  { id: 'datagrid',  label: 'Data Grid',         icon: <TableChartIcon fontSize="large" /> },
+
+  // Charts
+  { id: 'bar',        label: 'Bar Chart',         icon: <BarChartIcon fontSize="large" /> },
+  { id: 'hbar',       label: 'Horizontal Bar',    icon: <BarChartIcon fontSize="large" style={{ transform: 'rotate(90deg)' }} /> },
+  { id: 'stackedBar', label: 'Stacked Bar',       icon: <StackedBarChartIcon fontSize="large" /> },
+  { id: 'line',       label: 'Line Chart',        icon: <ShowChartIcon fontSize="large" /> },
+  { id: 'area',       label: 'Area Chart',        icon: <TimelineIcon fontSize="large" /> },
+  { id: 'scatter',    label: 'Scatter',           icon: <ScatterPlotIcon fontSize="large" /> },
+//   { id: 'bubble',     label: 'Bubble',            icon: <BubbleChartIcon fontSize="large" /> },
+  { id: 'mixed',      label: 'Mixed (Bar + Line)',icon: <HubIcon fontSize="large" /> },
+  { id: 'pie',        label: 'Pie Chart',         icon: <PieChartIcon fontSize="large" /> },
+  { id: 'doughnut',   label: 'Doughnut',          icon: <DonutLargeIcon fontSize="large" /> },
+  { id: 'polarArea',  label: 'Polar Area',        icon: <AcUnitIcon fontSize="large" /> },
+  { id: 'radar',      label: 'Radar',             icon: <RadarIcon fontSize="large" /> },
 ];
 
 const ChartSelectionModal = ({ open, onClose, onSelectChart }) => {
-  const [selectedChart, setSelectedChart] = useState('');
+  const [selected, setSelected] = useState('');
 
   const handleConfirm = () => {
-    if (!selectedChart) return;
-    onSelectChart(selectedChart);
-    setSelectedChart('');
-    onClose();
+    if (!selected) return;
+    onSelectChart?.(selected); // 'Data Grid' 또는 각 차트 라벨 문자열
+    setSelected('');
+    onClose?.();
   };
 
   return (
     <Dialog open={open} onClose={onClose} fullWidth maxWidth="md">
-      <DialogTitle>차트 선택</DialogTitle>
+      <DialogTitle>아이템 선택</DialogTitle>
       <DialogContent dividers>
         <Grid container spacing={2}>
-          {chartTypes.map((chart) => {
-            const selected = selectedChart === chart.label;
+          {itemTypes.map((item) => {
+            const isActive = selected === item.label;
             return (
-              <Grid item xs={6} sm={4} md={3} key={chart.id}>
+              <Grid item xs={6} sm={4} md={3} key={item.id}>
                 <Card
                   variant="outlined"
                   sx={{
-                    border: selected ? '2px solid #3498db' : '1px solid #ddd',
+                    border: isActive ? '2px solid #3498db' : '1px solid #ddd',
                     borderRadius: 2,
                     transition: '0.2s',
-                    boxShadow: selected ? '0 0 0 2px rgba(52,152,219,0.15)' : 'none',
+                    boxShadow: isActive ? '0 0 0 2px rgba(52,152,219,0.15)' : 'none',
                   }}
                 >
-                  <CardActionArea onClick={() => setSelectedChart(chart.label)}>
+                  <CardActionArea onClick={() => setSelected(item.label)}>
                     <CardContent
                       sx={{
                         display: 'flex',
@@ -78,9 +84,9 @@ const ChartSelectionModal = ({ open, onClose, onSelectChart }) => {
                         py: 3,
                       }}
                     >
-                      {chart.icon}
-                      <Typography variant="subtitle1" fontWeight={700} mt={1}>
-                        {chart.label}
+                      {item.icon}
+                      <Typography variant="subtitle1" fontWeight={700} mt={1} align="center">
+                        {item.label}
                       </Typography>
                     </CardContent>
                   </CardActionArea>
@@ -94,12 +100,9 @@ const ChartSelectionModal = ({ open, onClose, onSelectChart }) => {
         <Button onClick={onClose}>취소</Button>
         <Button
           onClick={handleConfirm}
-          disabled={!selectedChart}
+          disabled={!selected}
           variant="contained"
-          sx={{
-            backgroundColor: '#3498db',
-            '&:hover': { backgroundColor: '#2980b9' },
-          }}
+          sx={{ backgroundColor: '#3498db', '&:hover': { backgroundColor: '#2980b9' } }}
         >
           확인
         </Button>
