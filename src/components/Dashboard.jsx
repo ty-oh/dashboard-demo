@@ -34,13 +34,16 @@ function Dashboard() {
 
   const handleAddChart = (chartName) => {
     const newId = uuidv4();
-    
+    const COLS = 24;          // GridLayout의 lg 컬럼 수와 일치
+    const DEFAULT_W = 6;      // 1/4 폭
+    const DEFAULT_H = 24; 
+
     const newItem = {
       i: newId,
-      x: (layout.length * 2) % 12,
+      x: (layout.length * DEFAULT_W) % COLS,
       y: Infinity,
-      w: 2,
-      h: 4,
+      w: DEFAULT_W,
+      h: DEFAULT_H,
       chartName: chartName,
     };
     setLayout([...layout, newItem]);
